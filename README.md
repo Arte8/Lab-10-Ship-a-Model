@@ -3,13 +3,6 @@
 
 Model card: [Version v0002](registry/v0002/MODEL_CARD.md)
 
-Run (Windows CMD):
-
-```cmd
-set MODEL_ROOT=registry
-set MODEL_VERSION=v0002
-python -m stationwatch.serve
-```
 
 ## What it does
 
