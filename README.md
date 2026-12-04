@@ -28,6 +28,7 @@ through Gradio.
 ### Create and activate the Python 3.12 environment
 
 ```cmd
+git clone https://github.com/Arte8/Lab-10-Ship-a-Model
 conda env create -f environment.yml
 conda activate lab10-ship-a-model
 ```
