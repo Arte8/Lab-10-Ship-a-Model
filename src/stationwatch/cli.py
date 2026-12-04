@@ -15,8 +15,8 @@ from stationwatch.tracking import code_version, log_run
 from stationwatch.train import fit_model, metrics
 
 
-def sweep(config):
-    train, val, _ = split_data(config.seed)
+def sweep(config, finalize=False, publish=False):
+    train, val, test = split_data(config.seed)
     records = []
 
     def run(cfg, tr, va, phase, baseline=False):
@@ -70,6 +70,19 @@ def sweep(config):
     )
     Path("reports").mkdir(exist_ok=True)
     pd.json_normalize(records).to_csv("reports/results.csv", index=False)
+    if not finalize:
+        print(json.dumps(final, indent=2))
+        return final
+    final["test"] = metrics(model, test, chosen.warning_threshold)
+    if publish:
+        from stationwatch.registry import save
+
+        # Two immutable snapshots of the same selected model, not two test evaluations.
+        save(config.versions_dir, model, final)
+        save(config.versions_dir, model, final)
+    Path("reports").mkdir(exist_ok=True)
+    pd.json_normalize(records).to_csv("reports/results.csv", index=False)
+    Path("reports/final.json").write_text(json.dumps(final, indent=2))
     print(json.dumps(final, indent=2))
     return final
 
@@ -78,12 +91,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config")
     parser.add_argument("--set", action="append", default=[])
+    parser.add_argument("--finalize", action="store_true")
+    parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     try:
         overrides = dict(
             (k, yaml.safe_load(v)) for k, v in (s.split("=", 1) for s in args.set)
         )
-        sweep(load_config(args.config, overrides))
+        sweep(
+            load_config(args.config, overrides),
+            args.finalize or args.publish,
+            args.publish,
+        )
     except (ValueError, OSError, yaml.YAMLError) as exc:
         parser.error(str(exc))
 
