@@ -11,9 +11,6 @@ set MODEL_VERSION=v0002
 python -m stationwatch.serve
 ```
 
-## What it does
-
-
 
 ## What it does
 
