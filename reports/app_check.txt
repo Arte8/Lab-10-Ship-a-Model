@@ -1,0 +1,40 @@
+STATIONWATCH — APPLICATION VERIFICATION REPORT
+AIGC 5005 — Lab 10: Ship a Model
+Date: December 4, 2026
+
+TEST 1: APPLICATION STARTUP
+Model version: v0002
+URL: http://127.0.0.1:7860
+Result: PASS
+The Gradio interface launched successfully with all eight input fields.
+
+TEST 2: VALID PREDICTION
+hour: 8
+weekday: 1
+temp_c: 15
+rain_mm: 0
+capacity: 19
+bikes_now: 3
+event_nearby: 0
+minutes_since_restock: 120
+
+Observed probability: 0.6979101338820839
+Warning threshold: 0.5
+Observed status: Warning
+Result: PASS
+
+TEST 3: INVALID INPUT
+Input modification: hour = 99
+Observed probability: Cleared
+Observed status: Input out of range; check station values
+Result: PASS
+
+TEST 4: MISSING MODEL VERSION
+Requested model version: v9999
+Observed output:
+Startup failed: Version v9999 not found. Available: ['v0001', 'v0002']
+Result: PASS
+
+OVERALL RESULT
+All four manual application verification tests passed.
+The application successfully performs inference, validates inputs, clears invalid predictions and rejects unavailable model versions.

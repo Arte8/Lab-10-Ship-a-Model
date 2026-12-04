@@ -1,0 +1,95 @@
+{
+  "phase": "sweep",
+  "settings": {
+    "seed": 42,
+    "model_type": "forest",
+    "logistic_c": 1.0,
+    "forest_n_estimators": 100,
+    "forest_max_depth": 12,
+    "warning_threshold": 0.5,
+    "runs_dir": "runs",
+    "versions_dir": "registry"
+  },
+  "fingerprint": "556070d848212e2da87976755ae989b18e4d6225089e7308218867871cb8434c",
+  "code_version": "823af020f7ef9d50b74f36e1925c97d96931c08b",
+  "validation": {
+    "accuracy": 0.84,
+    "precision": 0.7115384615384616,
+    "recall": 0.6125827814569537,
+    "f1": 0.6583629893238434,
+    "roc_auc": 0.8861930116963377,
+    "tn": 823,
+    "fp": 75,
+    "fn": 117,
+    "tp": 185
+  },
+  "baseline": {
+    "accuracy": 0.7483333333333333,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "tn": 898,
+    "fp": 0,
+    "fn": 302,
+    "tp": 0
+  },
+  "seed_mean": 0.653780575632854,
+  "seed_range": [
+    0.6460980036297641,
+    0.6583629893238434
+  ],
+  "effectively_tied": [
+    {
+      "seed": 42,
+      "model_type": "logistic",
+      "logistic_c": 1.0,
+      "forest_n_estimators": 100,
+      "forest_max_depth": 6,
+      "warning_threshold": 0.5,
+      "runs_dir": "runs",
+      "versions_dir": "registry"
+    },
+    {
+      "seed": 42,
+      "model_type": "forest",
+      "logistic_c": 1.0,
+      "forest_n_estimators": 100,
+      "forest_max_depth": 6,
+      "warning_threshold": 0.5,
+      "runs_dir": "runs",
+      "versions_dir": "registry"
+    },
+    {
+      "seed": 42,
+      "model_type": "forest",
+      "logistic_c": 1.0,
+      "forest_n_estimators": 100,
+      "forest_max_depth": 12,
+      "warning_threshold": 0.5,
+      "runs_dir": "runs",
+      "versions_dir": "registry"
+    }
+  ],
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.4",
+    "gradio": "6.33.0"
+  },
+  "test": {
+    "accuracy": 0.8466666666666667,
+    "precision": 0.7398373983739838,
+    "recall": 0.6026490066225165,
+    "f1": 0.6642335766423357,
+    "roc_auc": 0.9000593666573253,
+    "tn": 834,
+    "fp": 64,
+    "fn": 120,
+    "tp": 182
+  },
+  "version": "v0001",
+  "model_hash": "00a461d5797ed6f9d3640ab766189ab5ff92d45c9cdb8708b0e5a2939402afd3"
+}
